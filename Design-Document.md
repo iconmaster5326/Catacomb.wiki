@@ -7,6 +7,7 @@ A type can have zero or more *supertypes*.
 Types are either *abstract* or *concrete*. A concrete type is a type that has either:
  1. Primitive status, or
  2. A concrete supertype.
+
 All other types are abstract. Derived types can have zero or one concrete supertypes only.
 
 Type A *is castable to* type B if:
