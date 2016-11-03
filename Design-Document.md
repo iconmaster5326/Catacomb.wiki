@@ -82,6 +82,7 @@ Here are some pre-defined simple and polymorphic types.
              * `array 'T`
              * `list 'T`
              * `vector 'T`
+             * `str`
      * `&s 'T`
          * `ref 'T`
      * `pipes 'T`
