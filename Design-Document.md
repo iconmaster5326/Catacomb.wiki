@@ -105,3 +105,8 @@ A Catacomb program is zero or more `expr`s. The Catacomb interpreter maintains a
 ( mean: (arrays int) -- int. Finds the mean of an array. )
 { dup size swap 0 {+} fold / } :mean
 ```
+
+```
+( fact: 'A -- 'A; ints 'A. The factorial function. )
+{ {} array4 1 {*} fold } :fact
+```
