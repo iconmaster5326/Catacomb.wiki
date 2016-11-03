@@ -70,6 +70,8 @@ Here are some pre-defined simple and polymorphic types.
          * `ints`
              * `int`
              * `uint`
+             * `long`
+             * `ulong`
              * `char`
              * `byte`
          * `reals`
