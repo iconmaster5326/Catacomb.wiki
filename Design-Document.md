@@ -53,6 +53,6 @@ The composition of two functions, in the form `x y`, means that you will call `x
 | `{-- a}` | `{a -- b}` | `{-- b}` |
 | `{a -- b}` | `{b -- c}` | `{a -- c}` |
 | `{a -- b}` | `{c b -- d}` | `{c a -- d}` |
-| `{a b -- c}` | `{d c -- e}` | `{a b d -- e}` |
+| `{a b -- c}` | `{d c -- e}` | `{d a b -- e}` |
 
 Two functions whose composition type cannot be found results in a type error.
