@@ -81,7 +81,7 @@ expr: word | string | comment | '{' expr '}' | '[' expr ']' | expr*
 A Catacomb program is zero or more `expr`s. The Catacomb interpreter maintains a stack of functions called the *compile stack*. When it reaches the end of the parse unit (either EOF, `}`, `]`, etc), it composes all these together to form a new function. It executes the function at the topmost level after type checking.
 
  * `word`s are looked up in the dictionary, and the found definition is pushed on the compile stack. Word lookup is case-**in**sensitive.
- * If the `word` looks like a number (that is, it conforms to the regex `([0-9]*(.[0-9]+)?)|([0-9]+(.[0-9]*)?)`), it is instead pushed onto the compile stack as a function that returns the number (that is, a number is of type `{ -- int}`).
+ * If the `word` looks like a number (that is, it conforms to the regex `([0-9]*(.[0-9]+)?)|([0-9]+(.[0-9]*)?)`), it is instead pushed onto the compile stack as a function that returns the number (that is, a number is of type `{ -- int}` or `{ -- double}`). Numbers with `.`s in them are pushes as `double`s, and ones without as `int`s.
  * `string`s are pushed as strings (that is, `{ -- str}`).
  * Comments are ignored. They may nest. Optionally, comments may be parsed for see if they contain *documentation signatures*, aka *docsigs*.
  * Expressions in `{}`s are function constants. Parsing goes "into" the function, adding functions to a new compile stack until the matching `}` is found. It is then composed, type-checked, and pushed onto the stack as a function.
