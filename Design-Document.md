@@ -30,8 +30,9 @@ Function, tuple, and choice types are collectively known as *container types*.
 Some examples of castability:
  * If `a` is a subtype of `b`, and `b` is a subtype of `c`, then `a` is castable to `c`.
  * If `(a 'T)` is a subtype of `(b 'T)`, then `(a int)` is castable to `(b int)`.
- * `{a -- b}` is castable to `{c a -- c b}`. This is valid because the function cannot interact with `c`, so if you'd pass it in a `c` on the stack, it would return the `c` unmodified.
+ * If `(a 'T)` is a subtype of `(b 'T c)`, then `(a int)` is castable to `(b int c)`.
  * if `a` is a subtype of `b`, `{a -- int}` is castable to `{b -- int}`.
+ * `{a -- b}` is castable to `{c a -- c b}`. This is valid because the function cannot interact with `c`, so if you'd pass it in a `c` on the stack, it would return the `c` unmodified.
  * `*a` is castable to ` `, or `a`, or `a a`, or `a a a`, or...
 
 ## Bounded Types
