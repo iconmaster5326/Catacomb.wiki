@@ -40,8 +40,8 @@ To be a valid type when inside a container type, it must be *bounded*. A bounded
  * Single and polymorphic types are automatically bounded.
  * Bounded container types must have all bounded elements.
  * A repetition type is bounded only if it is contained as the sole repetition type in another container type.
-    * **Example:** `{*a -- b}` is not bounded, because `*a` could be a potentially infinite series of values. `{ -- *a} -- b` is bounded, because if `{ -- *a}` is bounded, `*a` must be finite.
-    * **Example:** `{ -- *a *b} -- b` is not bounded, because `*a` and `*b` are in the same container type together, and are not bound anywhere else; this is ambiguous if `a` and `b` are castable types.
+    * **Example:** `{*a -- b}` is not bounded, because `*a` could be a potentially infinite series of values. `{{ -- *a} -- b}` is bounded, because if `{ -- *a}` is bounded, `*a` must be finite.
+    * **Example:** `{{ -- *a *b} -- b}` is not bounded, because `*a` and `*b` are in the same container type together, and are not bound anywhere else; this is ambiguous if `a` and `b` are castable types.
 
 ## Composition
 
