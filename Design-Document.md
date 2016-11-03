@@ -75,7 +75,7 @@ Here are some pre-defined simple and polymorphic types.
          * `reals`
              * `double`
              * `float`
-     * `$s`
+     * `$s 'K 'V`
          * `maps 'K 'V`
              * `map 'K 'V`
          * `arrays 'T`
