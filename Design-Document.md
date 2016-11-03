@@ -42,6 +42,13 @@ To be a valid type when inside a container type, it must be *bounded*. A bounded
     * **Example:** `{*a -- b}` is not bounded, because `*a` could be a potentially infinite series of values. `{ -- *a} -- b` is bounded, because if `{ -- *a}` is bounded, `*a` must be finite.
     * **Example:** `{ -- *a *b} -- b` is not bounded, because `*a` and `*b` are in the same container type together, and are not bound anywhere else.
 
-## Type Signatures
+## Composition
 
-When you call a function, the type of the function must be *bindable* to the current stack.
+The composition of two functions, in the form `x y`, means that you will call `x` and then `y`. The resulting type of the function `{ x y }` will be based on the following rules:
+ * if `x` is `{-- a}`, and `y` is `{-- b}`, `{x y}` is `{-- a b}`.
+ * if `x` is `{-- a}`, and `y` is `{a -- b}`, `{x y}` is `{-- b}`.
+ * if `x` is `{a -- b}`, and `y` is `{b -- c}`, `{x y}` is `{a -- c}`.
+ * if `x` is `{a -- b}`, and `y` is `{c b -- d}`, `{x y}` is `{c a -- d}`.
+ * if `x` is `{a b -- c}`, and `y` is `{d c -- e}`, `{x y}` is `{a b d -- e}`.
+
+Two functions whose composition type cannot be found results in a type error.
