@@ -60,3 +60,19 @@ The composition of two functions, in the form `x y`, means that you will call `x
 | `{a b -- c}` | `{d c -- e}` | `{d a b -- e}` |
 
 When matching types together, `a` matches `b` if `a` is castable to `b`. Two functions whose composition type cannot be found results in a type error.
+
+# Grammar
+
+Here is Catacomb's grammar, roughly:
+
+```
+whitespace: "[ \n\t\v]" (discard)
+word: "[^ \n\t\v\{\}\(\)\[\]\"]+"
+string: "\"[^\"]*\""
+
+comment_part: word | comment | '[' | ']' | '{' | '}' | '"'
+comment: '(' comment_part* ')'
+
+expr: word | string | comment | '[' expr ']' | '{' expr '}' | expr*
+```
+
