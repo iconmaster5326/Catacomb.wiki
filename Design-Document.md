@@ -82,8 +82,26 @@ A Catacomb program is zero or more `expr`s. The Catacomb interpreter maintains a
 
  * `word`s are looked up in the dictionary, and the found definition is pushed on the compile stack. Word lookup is case-**in**sensitive.
  * If the `word` looks like a number (that is, it conforms to the regex `([0-9]*(.[0-9]+)?)|([0-9]+(.[0-9]*)?)`), it is instead pushed onto the compile stack as a function that returns the number (that is, a number is of type `{ -- int}` or `{ -- double}`). Numbers with `.`s in them are pushes as `double`s, and ones without as `int`s.
+ * There are a few special prefix characters in words, like `:`, which defines a new dictionary entry based on the next characters.
  * `string`s are pushed as strings (that is, `{ -- str}`).
  * Comments are ignored. They may nest. Optionally, comments may be parsed for see if they contain *documentation signatures*, aka *docsigs*.
  * Expressions in `{}`s are function constants. Parsing goes "into" the function, adding functions to a new compile stack until the matching `}` is found. It is then composed, type-checked, and pushed onto the stack as a function.
  * `[]`s are like `{}`s, but instead of being pushed as a function, they are executed immediately, before the enclosing function is done executing. This implies that a Catacomb compiler must also interpret the language. Words exist for manipulating the compile stack, like `>CS` and `CS>`. Note that `[]`s are type-checked before they are executed.
  * `expr`s in sequence are pushed to the compile stack in sequence.
+
+# Examples
+
+```
+( hello: --. No documentation needed. )
+{ "Hello, World!" . } :hello
+```
+
+```
+( sq: 'A -- 'A; ints 'A. Squares a number. )
+{ dup * } :sq
+```
+
+```
+( mean: (arrays int) -- int. Finds the mean of an array. )
+{ dup size swap 0 {+} fold / } :mean
+```
