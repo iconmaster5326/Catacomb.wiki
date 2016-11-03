@@ -55,4 +55,4 @@ The composition of two functions, in the form `x y`, means that you will call `x
 | `{a -- b}` | `{c b -- d}` | `{c a -- d}` |
 | `{a b -- c}` | `{d c -- e}` | `{d a b -- e}` |
 
-Two functions whose composition type cannot be found results in a type error.
+When matching types together, `a` matches `b` if `a` is castable to `b`. Two functions whose composition type cannot be found results in a type error.
