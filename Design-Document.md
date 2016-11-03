@@ -61,6 +61,40 @@ The composition of two functions, in the form `x y`, means that you will call `x
 
 When matching types together, `a` matches `b` if `a` is castable to `b`. Two functions whose composition type cannot be found results in a type error.
 
+## The Type Graph
+
+Here are some pre-defined simple and polymorphic types.
+
+ * `any`
+     * `nums`
+         * `ints`
+             * `int`
+             * `uint`
+             * `char`
+             * `byte`
+         * `reals`
+             * `double`
+             * `float`
+     * `$s`
+         * `maps 'K 'V`
+             * `map 'K 'V`
+         * `arrays 'T`
+             * `array 'T`
+             * `list 'T`
+             * `vector 'T`
+     * `&s 'T`
+         * `ref 'T`
+     * `pipes 'T`
+         * `ipipes 'T`
+             * `ipipe 'T`
+         * `opipes 'T`
+         * `iopipes 'T`
+             * `iopipe 'T`
+     * `files`
+         * `ifile`
+         * `ofile`
+         * `iofile`
+
 # Grammar
 
 Here is Catacomb's grammar, roughly:
