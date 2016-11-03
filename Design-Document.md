@@ -45,6 +45,7 @@ To be a valid type when inside a container type, it must be *bounded*. A bounded
 ## Composition
 
 The composition of two functions, in the form `x y`, means that you will call `x` and then `y`. The resulting type of the function `{ x y }` will be based on the following rules:
+
 | `x` | `y` | `{x y}` |
 |---|---|---|
 | `{-- a}` | `{-- b}` | `{-- a b}` |
