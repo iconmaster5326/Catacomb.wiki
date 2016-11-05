@@ -83,7 +83,7 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | `ifiles` | `ipipes char` | Any file you can read from. |
 | `ofiles` | `opipes char` | Any file you can write to. |
 | `iofiles` | `iopipes char` | Any read/write file. |
-| `&s 'T` | `any` | Any type where a `refs 'T` can be obtained, pointing to the values within. The `$` is shorthand in Catacomb for references; you'll see it preceding a lot of reference-specific words. |
+| `&s 'T` | `any` | Any type where a `refs 'T` can be obtained, pointing to the values within. The `&` is shorthand in Catacomb for references; you'll see it preceding a lot of reference-specific words. |
 | `refs 'T` | `&s 'T` | Any type that is a reference; that is, a pointer type. |
 
 ## Concrete Types
