@@ -67,14 +67,14 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | Type | Supertypes | Description |
 |---|---|---|
 | `any` | | The de-facto root of the Catacomb type graph. |
-| `nums` | `any` | Any numeric type. |
+| `sorts` | `any` | Any type that can be compared among each other, using words like `&lt;`, `&lt;=`, etc. |
+| `nums` | `sorts` | Any numeric type. |
 | `ints` | `nums` | Any integernal number type. |
 | `reals` | `nums` | Any real-valued number type. |
-| `sorts` | `any` | Any type that can be compared among each other, using words like `&lt;`, `&lt;=`, etc. |
 | `$s 'K 'V` | `any` | Any type that is a map of keys (`'K`) to values (`'V`). The `$` is shorthand in Catacomb for maps; you'll see it preceding a lot of map-specific words. |
 | `maps 'K 'V` | `$s 'K 'V` | Any map type that is growable; that is, has a size that can grow or shrink to accommodate elements. |
-| `arrays 'T` | `$s int 'T` | Any fixed-size sequential container, indexed by an `int`. |
-| `lists 'T` | `arrays int 'T`, `maps int 'T` | Any growable sequential container. |
+| `arrays 'T` | `$s int 'T`, `ipipes 'T` | Any fixed-size sequential container, indexed by an `int`. |
+| `lists 'T` | `arrays int 'T`, `maps int 'T`, `iopipes 'T` | Any growable sequential container. |
 | `pipes 'T` | `any` | Any stream type. |
 | `ipipes 'T` | `pipes 'T` | Any stream that can be read from using the `,` family of operators. |
 | `opipes 'T` | `pipes 'T` | Any stream that can be written to by using the `.` family of operators. |
@@ -83,8 +83,35 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | `ifiles` | `ipipes char` | Any file you can read from. |
 | `ofiles` | `opipes char` | Any file you can write to. |
 | `iofiles` | `iopipes char` | Any read/write file. |
+| `&s 'T` | `any` | Any type where a `refs 'T` can be obtained, pointing to the values within. The `$` is shorthand in Catacomb for references; you'll see it preceding a lot of reference-specific words. |
+| `refs 'T` | `&s 'T` | Any type that is a reference; that is, a pointer type. |
 
 ## Concrete Types
+
+| Type | Supertypes | Description |
+|---|---|---|
+| `int` | `ints` | A signed integer type of the most optimal width for computation. |
+| `uint` | `ints` | An unsigned version of `int`. |
+| `short` | `ints` | A signed integer type with the minimum possible width usable for computation. Usually a byte long. |
+| `ushort` | `ints` | An unsigned version of `short`. |
+| `long` | `ints` | A signed integer type with the maximum possible width usable for computation. |
+| `ulong` | `ints` | An unsigned version of `long`. |
+| `char` | `ints` | A character of the default character encoding. Might not be one byte long in all encodings! Considered unsigned. |
+| `byte` | `ints` | An unsigned, 1-byte-long integer type. |
+| `float` | `reals` | A single-precision floating-point number. |
+| `double` | `reals` | A double-precision floating-point number. |
+| `str` | `arrays char`, `sorts`, `&s char` | A string, which is an array of characters. |
+| `array 'T` | `arrays 'T`, `&s 'T` | A fixed-length, sequential array type. |
+| `list 'T` | `lists 'T`, `&s 'T` | A linked list type. |
+| `vector 'T` | `lists 'T`, `&s 'T` | A growable, sequential array type. |
+| `map 'K 'V` | `maps 'K 'V`, `&s ['K 'V]` | A hash map type. |
+| `treemap 'K 'V` | `maps 'K 'V`, `&s ['K 'V]` | A tree map type. |
+| `set 'T` | `maps 'T []`, `&s 'T` | A set type. |
+| `ifile` | `ifiles` | A file handle that can be read from. |
+| `ofile` | `ofiles` | A file handle that can be written to. |
+| `iofile` | `iofiles` | A read/write file handle. |
+| `ref 'T` | `refs 'T` | A pointer to a value of `'T`. The source of many a memory-unsafe operation! |
+| `func` | `any` | Any function type whatsoever. This type is special in that all function types are castable to this type. |
 
 # Function Composition
 
