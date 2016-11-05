@@ -12,7 +12,7 @@ When executing, Catacomb automatically infers all types. But there exists a nota
  * `A1 ... Z1 ? A2 ... Z2`: *Choice* types. Indicates that EITHER `A1 ... Z1` OR `A2 ... Z2` is currently on the stack. This type is tagged such that it is always known by the interpreter (or compiler) which types are on the stack.
  * `[A ... Z]`: *Tuple* types. Groups a finite amount of types into one group on the stack.
  * `*A`: *Repetition* types. Indicates 0 or more types castable to `A` in sequence on the stack.
- * `'A`: *Variable* types. Used to indicate that multiple variables in another composite type must be of the same type. Has a *type group*, and one *supertype*.
+ * `'A`: *Variable* types. Used to indicate that multiple variables in another composite type must be of the same type. Has a *type group*, which gives it one *supertype*.
 
 Function, tuple, and choice types are collectively known as *container types*.
 
