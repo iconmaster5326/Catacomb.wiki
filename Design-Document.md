@@ -69,7 +69,7 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | Type | Supertypes | Description |
 |---|---|---|
 | `any` | | The de-facto root of the Catacomb type graph. All types are castable to `any`. |
-| `sorts` | `any` | Any type that can be compared among each other, using words like `&lt;`, `&lt;=`, etc. |
+| `sorts` | `any` | Any type that can be compared among each other, using words like `<`, `<=`, etc. |
 | `nums` | `sorts` | Any numeric type. |
 | `ints` | `nums` | Any integernal number type. |
 | `reals` | `nums` | Any real-valued number type. |
