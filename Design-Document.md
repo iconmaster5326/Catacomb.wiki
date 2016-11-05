@@ -172,7 +172,7 @@ Here is an example docsig:
 ( list: 'A {'B -- *'C} -- (list 'C); *any 'A 'B. Creates a list based on all the elements the function returns. )
 ```
 
-This docsig is describing the word `list`. It is a function that takes one `'B` and one `{'B -- *'A}`, and produces a `(list 'A)`. `'A` and `'B` are specified to be of the same type group, with supertype `*any`. Finally, `Creates a list based on all the elements the function returns.` describes what the word does to humans.
+This docsig is describing the word `list`. It is a function that takes one `'A` and one `{'B -- *'C}`, and produces a `(list 'C)`. `'A` and `'B` are specified to be of the same type group, with supertype `*any`. Finally, `Creates a list based on all the elements the function returns.` describes what the word does.
 
 # Examples
 
