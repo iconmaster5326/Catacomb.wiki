@@ -128,7 +128,10 @@ The composition of two functions, in the form `x y`, means that you will call `x
 | `{a -- b}` | `{c b -- d}` | `{c a -- d}` |
 | `{a b -- c}` | `{d c -- e}` | `{d a b -- e}` |
 
-When matching types together, `a` matches `b` if `a` is castable to `b`. Two functions whose composition type cannot be found results in a type error.
+When unifying types, `a` matches `b` if `a` is castable to `b`. A type error occurs if:
+ * There is no signature that represents the unification of types.
+ * There is more than one possible signature that could unify all the types.
+ * An abstract type occurs in the right-hand side of the composition.
 
 # Grammar
 
