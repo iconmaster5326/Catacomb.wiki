@@ -52,7 +52,7 @@ Only concrete values will actually be found on the stack when executing Catacomb
  * A single or polymorphic type that is *primitive*, and has all concrete type parameters. Primitive types cannot be created by the user.
  * A single or polymorphic type that has one (AND ONLY ONE) concrete supertype.
  * A variable type that has a concrete supertype.
- * A repetition type that is bounded.
+ * A repetition type that has all concrete members, and is bounded.
 
 An *abstract type* is a type that is not concrete.
 
