@@ -132,6 +132,7 @@ The composition of two functions, in the form `x y`, means that you will call `x
 | `{a -- b}` | `{b -- c}` | `{a -- c}` |
 | `{a -- b}` | `{c b -- d}` | `{c a -- d}` |
 | `{a b -- c}` | `{d c -- e}` | `{d a b -- e}` |
+| `{a b c -- d e}` | `{f d e -- g}` | `{f a b c -- g}` |
 
 When unifying types, `a` matches `b` if `a` is castable to `b`. A type error occurs if:
  * There is no signature that represents the unification of types.
