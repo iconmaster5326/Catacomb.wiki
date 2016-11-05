@@ -30,8 +30,9 @@ For `a` to be castable to `b`, the rules have to apply for the following kinds o
  * Choice types:
  * Tuple types:
  * Repetition types:
- * Variable types:
      * `*a` is castable to ` `, or `a`, or `a a`, or `a a a`, or...
+ * Variable types:
+
 
 ## Boundedness
 
