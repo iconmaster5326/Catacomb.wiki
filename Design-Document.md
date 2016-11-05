@@ -80,6 +80,9 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | `opipes 'T` | `pipes 'T` | Any stream that can be written to by using the `.` family of operators. |
 | `iopipes 'T` | `ipipes 'T`, `opipes 'T` | A combination input/output stream. |
 | `files` | `pipes char` | Any file. A file is a stream with special operations. |
+| `ifiles` | `ipipes char` | Any file you can read from. |
+| `ofiles` | `opipes char` | Any file you can write to. |
+| `iofiles` | `iopipes char` | Any read/write file. |
 
 ## Concrete Types
 
