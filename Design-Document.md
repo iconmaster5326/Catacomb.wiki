@@ -76,8 +76,8 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | `arrays 'T` | `$s int 'T` | Any fixed-size sequential container, indexed by an `int`. |
 | `lists 'T` | `arrays int 'T`, `maps int 'T` | Any growable sequential container. |
 | `pipes 'T` | `any` | Any stream type. |
-| `ipipes 'T` | `pipes 'T | Any stream that can be read from using the `,` family of operators. |
-| `opipes 'T` | `pipes 'T | Any stream that can be written to by using the `.` family of operators. |
+| `ipipes 'T` | `pipes 'T` | Any stream that can be read from using the `,` family of operators. |
+| `opipes 'T` | `pipes 'T` | Any stream that can be written to by using the `.` family of operators. |
 | `iopipes 'T` | `ipipes 'T`, `opipes 'T` | A combination input/output stream. |
 | `files` | `pipes char` | Any file. A file is a stream with special operations. |
 
