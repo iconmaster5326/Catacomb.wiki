@@ -60,38 +60,28 @@ An *abstract type* is a type that is not concrete.
 
 Here are some pre-defined simple and polymorphic types.
 
- * `any`
-     * `nums`
-         * `ints`
-             * `int`
-             * `uint`
-             * `long`
-             * `ulong`
-             * `char`
-             * `byte`
-         * `reals`
-             * `double`
-             * `float`
-     * `$s 'K 'V`
-         * `maps 'K 'V`
-             * `map 'K 'V`
-         * `arrays 'T`
-             * `array 'T`
-             * `list 'T`
-             * `vector 'T`
-             * `str`
-     * `&s 'T`
-         * `ref 'T`
-     * `pipes 'T`
-         * `ipipes 'T`
-             * `ipipe 'T`
-         * `opipes 'T`
-         * `iopipes 'T`
-             * `iopipe 'T`
-     * `files`
-         * `ifile`
-         * `ofile`
-         * `iofile`
+Note the naming conventions: Any pluralized type name is probably abstract, for instance.
+
+## Abstract Types
+
+| Type | Supertypes | Description |
+|---|---|---|
+| `any` | | The de-facto root of the Catacomb type graph. |
+| `nums` | `any` | Any numeric type. |
+| `ints` | `nums` | Any integernal number type. |
+| `reals` | `nums` | Any real-valued number type. |
+| `sorts` | `any` | Any type that can be compared among each other, using words like `&lt;`, `&lt;=`, etc. |
+| `$s 'K 'V` | `any` | Any type that is a map of keys (`'K`) to values (`'V`). The `$` is shorthand in Catacomb for maps; you'll see it preceding a lot of map-specific words. |
+| `maps 'K 'V` | `$s 'K 'V` | Any map type that is growable; that is, has a size that can grow or shrink to accommodate elements. |
+| `arrays 'T` | `$s int 'T` | Any fixed-size sequential container, indexed by an `int`. |
+| `lists 'T` | `arrays int 'T`, `maps int 'T` | Any growable sequential container. |
+| `pipes 'T` | `any` | Any stream type. |
+| `ipipes 'T` | `pipes 'T | Any stream that can be read from using the `,` family of operators. |
+| `opipes 'T` | `pipes 'T | Any stream that can be written to by using the `.` family of operators. |
+| `iopipes 'T` | `ipipes 'T`, `opipes 'T` | A combination input/output stream. |
+| `files` | `pipes char` | Any file. A file is a stream with special operations. |
+
+## Concrete Types
 
 # Function Composition
 
