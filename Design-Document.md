@@ -112,6 +112,8 @@ Note the naming conventions: Any pluralized type name is probably abstract, for 
 | `iofile` | `iofiles` | A read/write file handle. |
 | `ref 'T` | `refs 'T` | A pointer to a value of `'T`. The source of many a memory-unsafe operation! |
 | `func` | `any` | Any function type whatsoever. This type is special in that all function types are castable to this type. |
+| `typeid` | `any` | A type ID. Used in reflection. |
+| `typegroup` | `any` | A type group for variable types. Used in reflection. |
 
 # Function Composition
 
