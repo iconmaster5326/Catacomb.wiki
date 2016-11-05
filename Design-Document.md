@@ -41,6 +41,7 @@ Types may or may not be *bounded*. A bounded type produces a finite amount of va
  * Single, polymorphic, and variable types are automatically bounded.
  * Bounded container types must have all bounded elements.
  * A repetition type is bounded only if it is contained as the sole repetition type in another container type.
+ * A variable type is bounded if a variable type with the same type group occurs in another container type, or the left-hand side of this function type.
 
 Some examples:
  * `{*a -- b}` is not bounded, because `*a` could be a potentially infinite series of values. `{{ -- *a} -- b}` is bounded, because if `{ -- *a}` is bounded, `*a` must be finite.
@@ -52,7 +53,7 @@ Only concrete values will actually be found on the stack when executing Catacomb
  * A container type with all concrete elements.
  * A single or polymorphic type that is *primitive*, and has all concrete type parameters. Primitive types cannot be created by the user.
  * A single or polymorphic type that has one (AND ONLY ONE) concrete supertype.
- * A variable type that has a concrete supertype.
+ * A variable type that has a concrete supertype, or is bounded.
  * A repetition type that has all concrete members, and is bounded.
 
 An *abstract type* is a type that is not concrete.
