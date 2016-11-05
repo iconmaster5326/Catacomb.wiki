@@ -162,6 +162,18 @@ A Catacomb program is zero or more `expr`s. The Catacomb interpreter maintains a
  * `[]`s are like `{}`s, but instead of being pushed as a function, they are executed immediately, before the enclosing function is done executing. This implies that a Catacomb compiler must also interpret the language. Words exist for manipulating the compile stack, like `>CS` and `CS>`. Note that `[]`s are type-checked before they are executed.
  * `expr`s in sequence are pushed to the compile stack in sequence.
 
+## Docsig Format
+
+Docsigs describe the function signature of a word. They begin with the word to be described, ending with a colon. It is then followed with the pre- and post-conditions of the stack, separated with a `--`. It then has zero or more *type group specifiers*, separated by `;`s. Finally, the whole docsig is ended with a `.`, and anything after the `.` is the comment section of the docsig.
+
+Here is an example docsig:
+
+```
+( list: 'A {'B -- *'C} -- (list 'C); *any 'A 'B. Creates a list based on all the elements the function returns. )
+```
+
+This docsig is describing the word `list`. It is a function that takes one `'B` and one `{'B -- *'A}`, and produces a `(list 'A)`. `'A` and `'B` are specified to be of the same type group, with supertype `*any`. Finally, `Creates a list based on all the elements the function returns.` describes what the word does to humans.
+
 # Examples
 
 ```
