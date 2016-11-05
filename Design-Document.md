@@ -28,10 +28,14 @@ For `a` to be castable to `b`, the rules have to apply for the following kinds o
      * if `a` is a subtype of `b`, `{a -- c}` is castable to `{b -- c}`.
      * `{a -- b}` is castable to `{c a -- c b}`. This is valid because the function cannot interact with `c`, so if you'd pass it in a `c` on the stack, it would return the `c` unmodified.
  * Choice types:
+     * Two choice types are castable if they have the same number of elements, and each element is castable.
  * Tuple types:
+     * Two tuple types are castable if they have the same number of elements, and each element is castable.
  * Repetition types:
      * `*a` is castable to ` `, or `a`, or `a a`, or `a a a`, or...
  * Variable types:
+     * If `'A` and `'B` have the same type group, then they are castable to one another.
+     * `'A` and `'B` are castable if their supertypes are castable.
 
 
 ## Boundedness
